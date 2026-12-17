@@ -1,6 +1,6 @@
 # teardrop-sdk
 
-Python SDK for the [Teardrop](https://github.com/teardrop-ai/teardrop) AI agent API — async-first HTTP/SSE client for running agents, managing billing/wallets, and extending agent tools (marketplace, custom webhooks, MCP servers).
+Python SDK for the [Teardrop](https://github.com/teardrop-ai/teardrop) AI agent API — async-first HTTP/SSE client for running agents, managing billing/wallets, and extending agent tools (custom webhooks, MCP servers).
 
 ## Requirements
 
@@ -61,7 +61,6 @@ Full usage guides live under [docs/](docs/), one file per feature domain. Each i
 |---|---|---|
 | Authentication | [docs/authentication.md](docs/authentication.md) | Email/M2M/SIWE login, registration, org invites, tool discovery |
 | Agent Runs | [docs/agent-runs.md](docs/agent-runs.md) | `run()`/`run_sync()`, `tool_policy`, SSE events, x402 retries, exceptions |
-| Marketplace | [docs/marketplace.md](docs/marketplace.md) | Browse/subscribe/publish tools, earnings, tool naming |
 | Custom Webhook Tools | [docs/custom-tools.md](docs/custom-tools.md) | Org-private webhook tool CRUD |
 | MCP Servers | [docs/mcp-servers.md](docs/mcp-servers.md) | Register MCP servers, live discovery, tool naming |
 | Billing | [docs/billing.md](docs/billing.md) | Balance, pricing, invoices, Stripe/USDC top-up, usage |
@@ -73,7 +72,7 @@ Full usage guides live under [docs/](docs/), one file per feature domain. Each i
 | Schedules & Event Triggers | [docs/schedules-and-event-triggers.md](docs/schedules-and-event-triggers.md) | Interval and webhook-triggered runs |
 | Labeling | [docs/labeling.md](docs/labeling.md) | Definitions, predictions, results, and score overrides |
 | A2A Delegation | [docs/a2a-delegation.md](docs/a2a-delegation.md) | Trusted-agent delegation |
-| Admin Client | [docs/admin.md](docs/admin.md) | All `/admin/*` operations (billing, marketplace, identity, tools, memory, usage) |
+| Admin Client | [docs/admin.md](docs/admin.md) | All `/admin/*` operations (billing, identity, tools, memory, usage) |
 | Agent Card | [docs/agent-card.md](docs/agent-card.md) | A2A discovery card |
 | Models Reference | [docs/models-reference.md](docs/models-reference.md) | Pydantic model → method map |
 | Development | [docs/development.md](docs/development.md) | Dev setup, tests, integration tests |
@@ -85,14 +84,6 @@ The canonical, machine-readable API contracts are [spec/openapi.json](spec/opena
 ## Authentication
 
 Email/password, M2M client credentials, static token, or SIWE (sign-in with Ethereum) login; registration, org invites, and live tool discovery. See **[docs/authentication.md](docs/authentication.md)**.
-
----
-
-## Marketplace
-
-Discover, subscribe to, and monetize tools on the Teardrop marketplace — the primary distribution surface for sharing agent tools across orgs and earning usage revenue. See **[docs/marketplace.md](docs/marketplace.md)** for browsing, subscriptions, publishing, earnings, and tool naming.
-
-Also compares **Marketplace vs. Custom Webhook Tools vs. MCP Servers** to help you pick the right extension mechanism.
 
 ---
 

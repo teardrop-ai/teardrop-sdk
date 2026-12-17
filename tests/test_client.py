@@ -613,7 +613,7 @@ class TestGetAgentTools:
                 "tools": [
                     {
                         "name": "platform/web_search",
-                        "source": "platform",
+                        "source": "org",
                         "access_mode": "included",
                         "qualified_name": "platform/web_search",
                         "display_name": "Web Search",
@@ -623,11 +623,11 @@ class TestGetAgentTools:
                     },
                     {
                         "name": "acme/my_tool",
-                        "source": "marketplace",
-                        "access_mode": "subscribed",
+                        "source": "org",
+                        "access_mode": "included",
                         "qualified_name": "acme/my_tool",
                         "display_name": "My Tool",
-                        "description": "A marketplace tool",
+                        "description": "An org tool",
                         "cost_usdc": 10,
                         "input_schema": {},
                     },
@@ -637,10 +637,10 @@ class TestGetAgentTools:
         result = await client.get_agent_tools()
         assert len(result) == 2
         assert result[0].name == "platform/web_search"
-        assert result[0].source == "platform"
+        assert result[0].source == "org"
         assert result[0].access_mode == "included"
-        assert result[1].source == "marketplace"
-        assert result[1].access_mode == "subscribed"
+        assert result[1].source == "org"
+        assert result[1].access_mode == "included"
 
     @pytest.mark.asyncio
     async def test_hits_agent_tools_endpoint(self, client, mock_http):
@@ -912,7 +912,7 @@ class TestParseListResponse:
             "tools": [
                 {
                     "name": "t1",
-                    "source": "platform",
+                    "source": "org",
                     "access_mode": "included",
                     "qualified_name": "platform/t1",
                     "display_name": "Tool 1",
@@ -945,7 +945,7 @@ class TestParseListResponse:
             "tools": [
                 {
                     "name": "t1",
-                    "source": "platform",
+                    "source": "org",
                     "access_mode": "included",
                     "qualified_name": "platform/t1",
                     "display_name": "Tool 1",

@@ -22,17 +22,12 @@ from teardrop.models import (
     AdminMemoryPurgeResponse,
     AdminTopupRequest,
     AdminTopupResponse,
-    AdminWithdrawalActionResponse,
-    AdminWithdrawalListResponse,
     ChargeReconciliationResponse,
-    CompleteWithdrawalRequest,
     CreateClientCredentialsResponse,
     CreateOrgResponse,
     CreateUserResponse,
     DiscoveryFunnelResponse,
     MachineFunnelResponse,
-    MarketplaceCompleteWithdrawalResponse,
-    MarketplaceSweepResponse,
     McpServerResponse,
     OrgSpendingConfigResponse,
     OrgTool,
@@ -41,17 +36,14 @@ from teardrop.models import (
     ResolveA2ADelegationRequest,
     ResolveA2ADelegationResponse,
     RevenueSummaryResponse,
-    SettlementBalanceResponse,
     SettlementRetryResponse,
     SpendingConfigUpdate,
-    SweepStatusResponse,
     TelemetryCompletenessBySource,
     TelemetryCompletenessResponse,
     ToolPricingDeleteResponse,
     ToolPricingOverrideRequest,
     ToolPricingOverrideResponse,
     UsageSummary,
-    WithdrawalResetResponse,
 )
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -98,7 +90,7 @@ def test_admin_surface_covers_every_spec_operation():
         for name in dir(_AdminMixin)
         if name.startswith("admin_") and callable(getattr(_AdminMixin, name))
     }
-    assert spec_operation_count == 34
+    assert spec_operation_count == 26
     assert len(implemented_methods) == spec_operation_count
 
 
@@ -300,111 +292,6 @@ class TestAdminIdentity:
         assert kwargs["json"]["role"] == "user"
 
 
-# ── Admin Marketplace ────────────────────────────────────────────────────────
-
-
-class TestAdminMarketplace:
-    async def test_admin_complete_withdrawal(self, client, mock_http):
-        mock_http.post.return_value = _json_response(
-            {"status": "completed", "tx_hash": "0xabc123def456"}
-        )
-        req = CompleteWithdrawalRequest(tx_hash="0xabc123def456")
-        result = await client.admin_complete_withdrawal("wd-1", req)
-        assert isinstance(result, MarketplaceCompleteWithdrawalResponse)
-        assert result.status == "completed"
-        assert result.tx_hash == "0xabc123def456"
-        args, _ = mock_http.post.call_args
-        assert args[0] == "http://test/admin/marketplace/complete-withdrawal/wd-1"
-
-    async def test_admin_process_withdrawal(self, client, mock_http):
-        mock_http.post.return_value = _json_response(
-            {"id": "wd-1", "org_id": "org-1", "amount_usdc": 10000, "status": "settled"}
-        )
-        result = await client.admin_process_withdrawal("wd-1")
-        assert isinstance(result, AdminWithdrawalActionResponse)
-        assert result.status == "settled"
-
-    async def test_admin_reset_withdrawal(self, client, mock_http):
-        mock_http.post.return_value = _json_response(
-            {"id": "wd-1", "status": "pending", "reset_at": "2026-07-17T00:00:00Z"}
-        )
-        result = await client.admin_reset_withdrawal("wd-1")
-        assert isinstance(result, WithdrawalResetResponse)
-        assert result.status == "pending"
-
-    async def test_admin_get_settlement_balance(self, client, mock_http):
-        mock_http.get.return_value = _json_response(
-            {
-                "account": "settlement",
-                "address": "0xSETTLEMENT",
-                "chain_id": 8453,
-                "balance_usdc": 100000,
-            }
-        )
-        result = await client.admin_get_settlement_balance()
-        assert isinstance(result, SettlementBalanceResponse)
-        assert result.balance_usdc == 100000
-
-    async def test_admin_sweep_marketplace(self, client, mock_http):
-        mock_http.post.return_value = _json_response({"processed": 3})
-        result = await client.admin_sweep_marketplace()
-        assert isinstance(result, MarketplaceSweepResponse)
-        assert result.processed == 3
-
-    async def test_admin_sweep_retry_withdrawal(self, client, mock_http):
-        mock_http.post.return_value = _json_response(
-            {"id": "wd-1", "status": "pending", "reset_at": "2026-07-17T00:00:00Z"}
-        )
-        result = await client.admin_sweep_retry_withdrawal("wd-1")
-        assert isinstance(result, WithdrawalResetResponse)
-        args, _ = mock_http.post.call_args
-        assert args[0] == "http://test/admin/marketplace/sweep-retry/wd-1"
-
-    async def test_admin_get_sweep_status(self, client, mock_http):
-        mock_http.get.return_value = _json_response(
-            {
-                "pending": [
-                    {
-                        "id": "wd-1",
-                        "org_id": "org-1",
-                        "amount_usdc": 10000,
-                        "status": "pending",
-                        "sweep_attempt_count": 0,
-                        "created_at": "2026-07-17T00:00:00Z",
-                    }
-                ],
-                "in_flight": [],
-                "exhausted": [],
-            }
-        )
-        result = await client.admin_get_sweep_status()
-        assert isinstance(result, SweepStatusResponse)
-        assert len(result.pending) == 1
-        assert result.pending[0].org_id == "org-1"
-
-    async def test_admin_list_withdrawals(self, client, mock_http):
-        mock_http.get.return_value = _json_response(
-            {
-                "withdrawals": [
-                    {
-                        "id": "wd-1",
-                        "org_id": "org-1",
-                        "amount_usdc": 10000,
-                        "wallet": "0xWALLET",
-                        "status": "pending",
-                        "created_at": "2026-07-17T00:00:00Z",
-                    }
-                ]
-            }
-        )
-        result = await client.admin_list_withdrawals(org_id="org-1")
-        assert isinstance(result, AdminWithdrawalListResponse)
-        assert len(result.withdrawals) == 1
-        assert result.withdrawals[0].wallet == "0xWALLET"
-        _, kwargs = mock_http.get.call_args
-        assert kwargs["params"] == {"org_id": "org-1"}
-
-
 # ── Admin MCP ────────────────────────────────────────────────────────────────
 
 
@@ -561,8 +448,6 @@ class TestAdminTools:
                     "has_auth": False,
                     "timeout_seconds": 15,
                     "is_active": True,
-                    "publish_as_mcp": False,
-                    "marketplace_description": "",
                     "base_price_usdc": 0,
                     "category": "",
                     "tags": [],

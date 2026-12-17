@@ -51,8 +51,8 @@ class AgentTool(BaseModel):
     """A tool available for agent runs, as returned by GET /agent/tools."""
 
     name: str
-    source: Literal["platform", "org", "marketplace"]
-    access_mode: Literal["included", "subscribed"]
+    source: Literal["org"]
+    access_mode: Literal["included"]
     qualified_name: str
     display_name: str
     description: str

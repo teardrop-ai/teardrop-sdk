@@ -44,9 +44,7 @@ are nullable; `/discover` reports whether the inventory changed in
 ## Testing a Tool Before Publishing
 
 Fire a single diagnostic call against a live MCP tool — unbilled, does not
-write to the audit trail, and bypasses the circuit breaker. Used by the
-dashboard wizard before an author publishes a tool to the marketplace (see
-[Marketplace Import](marketplace.md#importing-tools-from-an-mcp-server)).
+write to the audit trail, and bypasses the circuit breaker.
 
 ```python
 from teardrop.models import TestMcpToolRequest
@@ -87,4 +85,4 @@ parse_mcp_tool_name("web_search")
 
 ---
 
-**Related:** [README](../README.md) · [Marketplace](marketplace.md) (importing MCP tools for publishing) · [Custom Webhook Tools](custom-tools.md) · [Agent Runs](agent-runs.md)
+**Related:** [README](../README.md) · [Custom Webhook Tools](custom-tools.md) · [Agent Runs](agent-runs.md)

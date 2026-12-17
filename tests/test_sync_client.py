@@ -18,7 +18,6 @@ from teardrop.models import (
     EventTaskResponse,
     EventTriggerWithSecret,
     LabelingDefinitionListResponse,
-    MarketplaceDelegationQuoteResponse,
     ScheduledRun,
     ScheduledRunResult,
     ScheduledRunsPage,
@@ -379,44 +378,6 @@ class TestSyncDelegation:
         submit.assert_awaited_with(request)
         get_proof.assert_awaited_once_with("prediction-1")
 
-    def test_marketplace_registration_checks_delegate(self):
-        from teardrop.models import (
-            MarketplaceAgentRegistrationCheck,
-            MarketplaceAgentRegistrationPreviewResponse,
-            MarketplaceAgentRegistrationRequest,
-            MarketplaceAgentRegistrationTestResponse,
-        )
-
-        request = MarketplaceAgentRegistrationRequest(agent_url="https://agent.test")
-        preview = MarketplaceAgentRegistrationPreviewResponse(registrable=True)
-        test = MarketplaceAgentRegistrationTestResponse(
-            passed=True,
-            checks=[
-                MarketplaceAgentRegistrationCheck(
-                    name="a2a", status="pass", detail="A2A response received"
-                )
-            ],
-        )
-
-        with TeardropClient("http://test", token="tok.en.sig") as client:
-            with (
-                patch.object(
-                    client._async,
-                    "preview_agent_registration",
-                    new=AsyncMock(return_value=preview),
-                ) as preview_registration,
-                patch.object(
-                    client._async,
-                    "test_agent_registration",
-                    new=AsyncMock(return_value=test),
-                ) as test_registration,
-            ):
-                assert client.preview_agent_registration(request) == preview
-                assert client.test_agent_registration(request) == test
-
-        preview_registration.assert_awaited_once_with(request)
-        test_registration.assert_awaited_once_with(request)
-
     def test_agent_governance_methods_delegate_with_spec_arguments(self):
         from teardrop.models import (
             AgentDecisionsResponse,
@@ -460,73 +421,6 @@ class TestSyncDelegation:
         set_outcome.assert_awaited_once_with("run-1", request)
         list_exclusions.assert_awaited_once_with()
         create_exclusion.assert_awaited_once_with(exclusion_request)
-
-    def test_get_marketplace_delegation_quote(self):
-        quote = MarketplaceDelegationQuoteResponse(
-            max_cost_usdc=1000,
-            platform_fee_bps=250,
-            effective_max_charge_usdc=1025,
-            expires_at="2026-09-17T00:00:00Z",
-        )
-        with TeardropClient("http://test", token="tok.en.sig") as client:
-            with patch.object(
-                client._async,
-                "get_marketplace_delegation_quote",
-                new=AsyncMock(return_value=quote),
-            ) as mock:
-                assert client.get_marketplace_delegation_quote() == quote
-                mock.assert_awaited_once_with()
-
-    def test_marketplace_contract_methods_forward_required_arguments(self):
-        from teardrop.models import (
-            MarketplaceImportPreviewResponse,
-            MarketplaceImportPublishResponse,
-            RunFeedbackResponse,
-        )
-
-        feedback = RunFeedbackResponse(
-            id="feedback-1",
-            run_id="run-1",
-            qualified_tool_name="acme/search",
-            rating=1,
-            created_at="2026-07-17T00:00:00Z",
-        )
-        preview = MarketplaceImportPreviewResponse(
-            server_id="srv-1",
-            slots_remaining=1,
-            can_publish=True,
-            tools=[],
-            errors=[],
-        )
-        published = MarketplaceImportPublishResponse(server_id="srv-1", created=[], errors=[])
-        tools = []
-
-        with TeardropClient("http://test", token="tok.en.sig") as client:
-            with (
-                patch.object(
-                    client._async, "submit_feedback", new=AsyncMock(return_value=feedback)
-                ) as submit_feedback,
-                patch.object(
-                    client._async, "import_preview", new=AsyncMock(return_value=preview)
-                ) as import_preview,
-                patch.object(
-                    client._async, "import_publish", new=AsyncMock(return_value=published)
-                ) as import_publish,
-            ):
-                assert (
-                    client.submit_feedback(
-                        "acme", "search", run_id="run-1", rating=1, comment="Useful"
-                    )
-                    == feedback
-                )
-                assert client.import_preview("srv-1", tool_names=["search"]) == preview
-                assert client.import_publish("srv-1", tools) == published
-
-        submit_feedback.assert_awaited_once_with(
-            "acme", "search", run_id="run-1", rating=1, comment="Useful"
-        )
-        import_preview.assert_awaited_once_with("srv-1", tool_names=["search"])
-        import_publish.assert_awaited_once_with("srv-1", tools)
 
     def test_topup_stripe_delegates(self):
         from teardrop.models import StripeTopupRequest, StripeTopupResponse

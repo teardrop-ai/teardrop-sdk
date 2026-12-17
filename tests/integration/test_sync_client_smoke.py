@@ -16,7 +16,6 @@ from teardrop.client import TeardropClient
 from teardrop.models import (
     AuthMeResponse,
     BillingBalanceResponse,
-    MarketplaceCatalogResponse,
 )
 
 
@@ -52,14 +51,3 @@ class TestSyncClientSmoke:
         assert isinstance(result, BillingBalanceResponse)
         assert isinstance(result.balance_usdc, int)
         assert result.balance_usdc >= 0
-
-    def test_sync_get_marketplace_catalog(self, sync_client: TeardropClient) -> None:
-        result = sync_client.get_marketplace_catalog(limit=1)
-        assert isinstance(result, MarketplaceCatalogResponse)
-        assert isinstance(result.tools, list)
-
-    def test_sync_catalog_has_tools(self, sync_client: TeardropClient) -> None:
-        """Catalog returns a non-empty tools list when content exists."""
-        result = sync_client.get_marketplace_catalog(limit=100)
-        # Marketplace may be empty in some sandboxes; assert shape only.
-        assert isinstance(result.tools, list)

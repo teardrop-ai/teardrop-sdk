@@ -36,7 +36,6 @@ the request model before an HTTP request is sent.
 
 **Available Tools**: The agent automatically discovers and can call:
 - Built-in Teardrop tools
-- Marketplace tools you're subscribed to (see [Marketplace](marketplace.md))
 - Custom webhook tools registered in your org (see [Custom Webhook Tools](custom-tools.md))
 - MCP servers you've registered (see [MCP Servers](mcp-servers.md))
 
@@ -172,4 +171,4 @@ except PaymentRequiredError as e:
 
 ---
 
-**Related:** [README](../README.md) · [Marketplace](marketplace.md) · [Billing](billing.md) · [spec/events.schema.json](../spec/events.schema.json)
+**Related:** [README](../README.md) · [Billing](billing.md) · [spec/events.schema.json](../spec/events.schema.json)

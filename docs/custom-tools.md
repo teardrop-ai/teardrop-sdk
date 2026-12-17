@@ -1,9 +1,7 @@
 # Custom Webhook Tools
 
 Register custom webhook-backed tools for your org that the agent can call
-during runs. These are private to your organization and not shared on the
-marketplace (unless explicitly published). For comparison with marketplace
-tools and MCP servers, see [Marketplace vs. Custom Tools vs. MCP Servers](marketplace.md#marketplace-vs-custom-tools-vs-mcp-servers).
+during runs. These are private to your organization.
 
 ```python
 from teardrop import CreateOrgToolRequest, UpdateOrgToolRequest
@@ -60,4 +58,4 @@ result = await client.test_webhook(
 
 ---
 
-**Related:** [README](../README.md) · [Marketplace](marketplace.md) · [MCP Servers](mcp-servers.md) · [Agent Runs](agent-runs.md)
+**Related:** [README](../README.md) · [MCP Servers](mcp-servers.md) · [Agent Runs](agent-runs.md)

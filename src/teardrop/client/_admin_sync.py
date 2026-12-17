@@ -17,17 +17,12 @@ from teardrop.models import (
     AdminMemoryPurgeResponse,
     AdminTopupRequest,
     AdminTopupResponse,
-    AdminWithdrawalActionResponse,
-    AdminWithdrawalListResponse,
     ChargeReconciliationResponse,
-    CompleteWithdrawalRequest,
-    CompleteWithdrawalResponse,
     CreateClientCredentialsResponse,
     CreateOrgResponse,
     CreateUserResponse,
     DiscoveryFunnelResponse,
     MachineFunnelResponse,
-    MarketplaceSweepResponse,
     McpServerResponse,
     OrgSpendingConfigResponse,
     OrgTool,
@@ -36,16 +31,13 @@ from teardrop.models import (
     ResolveA2ADelegationRequest,
     ResolveA2ADelegationResponse,
     RevenueSummaryResponse,
-    SettlementBalanceResponse,
     SettlementRetryResponse,
     SpendingConfigUpdate,
-    SweepStatusResponse,
     TelemetryCompletenessResponse,
     ToolPricingDeleteResponse,
     ToolPricingOverrideRequest,
     ToolPricingOverrideResponse,
     UsageSummary,
-    WithdrawalResetResponse,
 )
 
 
@@ -55,7 +47,7 @@ class AdminTeardropClient:
     Requires an admin-privileged token.  Usage::
 
         with AdminTeardropClient("https://api.teardrop.dev", token="...") as admin:
-            balance = admin.admin_get_settlement_balance()
+            servers = admin.admin_list_mcp_servers("my-org")
     """
 
     def __init__(self, *args: Any, **kwargs: Any):
@@ -148,34 +140,6 @@ class AdminTeardropClient:
 
     def admin_create_user(self, request: AdminCreateUserRequest) -> CreateUserResponse:
         return self._run(self._async.admin_create_user(request))
-
-    # ── Admin Marketplace ─────────────────────────────────────────────────────
-
-    def admin_complete_withdrawal(
-        self, withdrawal_id: str, request: CompleteWithdrawalRequest
-    ) -> CompleteWithdrawalResponse:
-        return self._run(self._async.admin_complete_withdrawal(withdrawal_id, request))
-
-    def admin_process_withdrawal(self, withdrawal_id: str) -> AdminWithdrawalActionResponse:
-        return self._run(self._async.admin_process_withdrawal(withdrawal_id))
-
-    def admin_reset_withdrawal(self, withdrawal_id: str) -> WithdrawalResetResponse:
-        return self._run(self._async.admin_reset_withdrawal(withdrawal_id))
-
-    def admin_get_settlement_balance(self) -> SettlementBalanceResponse:
-        return self._run(self._async.admin_get_settlement_balance())
-
-    def admin_sweep_marketplace(self) -> MarketplaceSweepResponse:
-        return self._run(self._async.admin_sweep_marketplace())
-
-    def admin_sweep_retry_withdrawal(self, withdrawal_id: str) -> WithdrawalResetResponse:
-        return self._run(self._async.admin_sweep_retry_withdrawal(withdrawal_id))
-
-    def admin_get_sweep_status(self) -> SweepStatusResponse:
-        return self._run(self._async.admin_get_sweep_status())
-
-    def admin_list_withdrawals(self, *, org_id: str | None = None) -> AdminWithdrawalListResponse:
-        return self._run(self._async.admin_list_withdrawals(org_id=org_id))
 
     # ── Admin MCP ─────────────────────────────────────────────────────────────
 
