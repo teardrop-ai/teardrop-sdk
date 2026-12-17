@@ -35,28 +35,6 @@ from teardrop.models import (
     LinkWalletResponse,
     LlmConfigDeletedResponse,
     LlmConfigResponse,
-    MarketplaceAgentDirectoryResponse,
-    MarketplaceAgentRegistrationPreviewResponse,
-    MarketplaceAgentRegistrationRequest,
-    MarketplaceAgentRegistrationResponse,
-    MarketplaceAgentRegistrationTestResponse,
-    MarketplaceAuthorConfigResponse,
-    MarketplaceAuthorIndexResponse,
-    MarketplaceAuthorProfileResponse,
-    MarketplaceBalanceResponse,
-    MarketplaceCatalogDetailResponse,
-    MarketplaceCatalogResponse,
-    MarketplaceDelegationQuoteResponse,
-    MarketplaceEarningsByToolResponse,
-    MarketplaceEarningsResponse,
-    MarketplaceImportPreviewResponse,
-    MarketplaceImportPublishResponse,
-    MarketplaceImportPublishToolRequest,
-    MarketplaceQuoteResponse,
-    MarketplaceSubscriptionListResponse,
-    MarketplaceSubscriptionResponse,
-    MarketplaceWithdrawalResponse,
-    MarketplaceWithdrawalsListResponse,
     McpServerDeletedResponse,
     McpServerResponse,
     MemoryCreatedResponse,
@@ -68,10 +46,8 @@ from teardrop.models import (
     OrgToolResponse,
     PrincipalSpendLimitRequest,
     PrincipalSpendLimitResponse,
-    PublicReputationResponse,
     RegenerateCredentialsResponse,
     ResendVerificationResponse,
-    RunFeedbackResponse,
     RunOutcomeRequest,
     RunOutcomeResponse,
     SiweNonceResponse,
@@ -92,7 +68,6 @@ from teardrop.models import (
     ToolExclusionRequest,
     ToolExclusionsResponse,
     TrustedAgent,
-    UnsubscribeResponse,
     UpdateMcpServerRequest,
     UpdateOrgToolRequest,
     UsageSummary,
@@ -102,7 +77,6 @@ from teardrop.models import (
     VerifyEmailResponse,
     Wallet,
     WalletDeletedResponse,
-    WithdrawRequest,
     X402BootstrapResponse,
 )
 
@@ -348,135 +322,6 @@ class TeardropClient:
 
     def delete_memory(self, memory_id: str) -> MemoryDeletedResponse:
         return self._run(self._async.delete_memory(memory_id))
-
-    def get_marketplace_catalog(self, **kwargs: Any) -> MarketplaceCatalogResponse:
-        return self._run(self._async.get_marketplace_catalog(**kwargs))
-
-    def get_agent_registration(self) -> MarketplaceAgentRegistrationResponse:
-        return self._run(self._async.get_agent_registration())
-
-    def set_agent_registration(
-        self, request: MarketplaceAgentRegistrationRequest
-    ) -> MarketplaceAgentRegistrationResponse:
-        return self._run(self._async.set_agent_registration(request))
-
-    def preview_agent_registration(
-        self, request: MarketplaceAgentRegistrationRequest
-    ) -> MarketplaceAgentRegistrationPreviewResponse:
-        return self._run(self._async.preview_agent_registration(request))
-
-    def test_agent_registration(
-        self, request: MarketplaceAgentRegistrationRequest
-    ) -> MarketplaceAgentRegistrationTestResponse:
-        return self._run(self._async.test_agent_registration(request))
-
-    def delete_agent_registration(self) -> None:
-        return self._run(self._async.delete_agent_registration())
-
-    def get_marketplace_agents(
-        self,
-        *,
-        q: str | None = None,
-        sort: str | None = None,
-        stale: str | None = None,
-        limit: int | None = None,
-        cursor: str | None = None,
-    ) -> MarketplaceAgentDirectoryResponse:
-        return self._run(
-            self._async.get_marketplace_agents(
-                q=q, sort=sort, stale=stale, limit=limit, cursor=cursor
-            )
-        )
-
-    def get_marketplace_authors(
-        self,
-        *,
-        q: str | None = None,
-        limit: int | None = None,
-        cursor: str | None = None,
-    ) -> MarketplaceAuthorIndexResponse:
-        return self._run(self._async.get_marketplace_authors(q=q, limit=limit, cursor=cursor))
-
-    def get_marketplace_quote(self, tool: str) -> MarketplaceQuoteResponse:
-        return self._run(self._async.get_marketplace_quote(tool))
-
-    def get_marketplace_delegation_quote(self) -> MarketplaceDelegationQuoteResponse:
-        return self._run(self._async.get_marketplace_delegation_quote())
-
-    def get_marketplace_catalog_detail(
-        self, org_slug: str, tool_name: str
-    ) -> MarketplaceCatalogDetailResponse:
-        return self._run(self._async.get_marketplace_catalog_detail(org_slug, tool_name))
-
-    def get_public_reputation(self) -> PublicReputationResponse:
-        return self._run(self._async.get_public_reputation())
-
-    def set_author_config(self, settlement_wallet: str) -> MarketplaceAuthorConfigResponse:
-        return self._run(self._async.set_author_config(settlement_wallet))
-
-    def get_author_config(self) -> MarketplaceAuthorConfigResponse:
-        return self._run(self._async.get_author_config())
-
-    def get_author_profile(self, org_slug: str) -> MarketplaceAuthorProfileResponse:
-        return self._run(self._async.get_author_profile(org_slug))
-
-    def get_marketplace_balance(self) -> MarketplaceBalanceResponse:
-        return self._run(self._async.get_marketplace_balance())
-
-    def get_earnings(self, **kwargs: Any) -> MarketplaceEarningsResponse:
-        return self._run(self._async.get_earnings(**kwargs))
-
-    def get_earnings_by_tool(self, **kwargs: Any) -> MarketplaceEarningsByToolResponse:
-        return self._run(self._async.get_earnings_by_tool(**kwargs))
-
-    def withdraw(self, request: WithdrawRequest) -> MarketplaceWithdrawalResponse:
-        return self._run(self._async.withdraw(request))
-
-    def get_withdrawals(self, **kwargs: Any) -> MarketplaceWithdrawalsListResponse:
-        return self._run(self._async.get_withdrawals(**kwargs))
-
-    def subscribe(self, qualified_tool_name: str) -> MarketplaceSubscriptionResponse:
-        return self._run(self._async.subscribe(qualified_tool_name))
-
-    def get_subscriptions(self) -> MarketplaceSubscriptionListResponse:
-        return self._run(self._async.get_subscriptions())
-
-    def unsubscribe(self, subscription_id: str) -> UnsubscribeResponse:
-        return self._run(self._async.unsubscribe(subscription_id))
-
-    def submit_feedback(
-        self,
-        org_slug: str,
-        tool_name: str,
-        *,
-        run_id: str,
-        rating: int,
-        comment: str = "",
-    ) -> RunFeedbackResponse:
-        return self._run(
-            self._async.submit_feedback(
-                org_slug,
-                tool_name,
-                run_id=run_id,
-                rating=rating,
-                comment=comment,
-            )
-        )
-
-    def import_preview(
-        self,
-        server_id: str,
-        *,
-        tool_names: list[str] | None = None,
-    ) -> MarketplaceImportPreviewResponse:
-        return self._run(self._async.import_preview(server_id, tool_names=tool_names))
-
-    def import_publish(
-        self,
-        server_id: str,
-        tools: list[MarketplaceImportPublishToolRequest],
-    ) -> MarketplaceImportPublishResponse:
-        return self._run(self._async.import_publish(server_id, tools))
 
     def get_llm_config(self) -> LlmConfigResponse:
         return self._run(self._async.get_llm_config())

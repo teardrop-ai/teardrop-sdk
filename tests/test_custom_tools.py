@@ -45,8 +45,6 @@ _TOOL = {
     "has_auth": False,
     "timeout_seconds": 15,
     "is_active": True,
-    "publish_as_mcp": False,
-    "marketplace_description": "",
     "base_price_usdc": 0,
     "category": "",
     "tags": [],

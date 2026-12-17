@@ -253,18 +253,6 @@ class RevenueSummaryResponse(BaseModel):
     model_config = {"extra": "allow"}
 
 
-class SettlementBalanceResponse(BaseModel):
-    """Response from GET /admin/marketplace/settlement-balance."""
-
-    account: str
-    address: str
-    chain_id: int
-    balance_usdc: int
-    updated_at: str = ""
-
-    model_config = {"extra": "allow"}
-
-
 class ToolPricingOverrideResponse(BaseModel):
     """Response from POST /admin/pricing/tools."""
 

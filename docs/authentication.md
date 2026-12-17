@@ -100,8 +100,8 @@ List all tools available to the current agent, including their source and access
 ```python
 tools = await client.get_agent_tools()
 for tool in tools:
-    # source: "platform" | "org" | "marketplace"
-    # access_mode: "included" | "subscribed"
+    # source: "org"
+    # access_mode: "included"
     print(f"{tool.name} ({tool.source}): {tool.access_mode}")
 ```
 ## x402 Payment-First Org Bootstrap (spec 1.6.0)
@@ -121,4 +121,4 @@ Store `client_secret` immediately — it cannot be retrieved again. Subsequent
 authentications use the standard client-credentials flow.
 ---
 
-**Related:** [README](../README.md) · [Agent Runs](agent-runs.md) · [Marketplace](marketplace.md) · [spec/openapi.json](../spec/openapi.json)
+**Related:** [README](../README.md) · [Agent Runs](agent-runs.md) · [spec/openapi.json](../spec/openapi.json)

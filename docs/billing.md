@@ -144,4 +144,4 @@ await client.delete_org_principal_spend_limit("principal-id")
 ```
 ---
 
-**Related:** [README](../README.md) · [Agent Runs](agent-runs.md) (x402 retries) · [Marketplace](marketplace.md) (author earnings) · [spec/openapi.json](../spec/openapi.json)
+**Related:** [README](../README.md) · [Agent Runs](agent-runs.md) (x402 retries) · [spec/openapi.json](../spec/openapi.json)

@@ -75,12 +75,3 @@ class ToolPricingOverrideRequest(BaseModel):
     tool_name: str = Field(..., min_length=1, max_length=100)
     cost_usdc: int = Field(..., ge=0, le=100_000_000)
     description: str = Field(default="", max_length=500)
-
-
-# ── Admin Marketplace ─────────────────────────────────────────────────────────
-
-
-class CompleteWithdrawalRequest(BaseModel):
-    """Request body for POST /admin/marketplace/complete-withdrawal/{withdrawal_id}."""
-
-    tx_hash: str = Field(..., min_length=10, max_length=100)

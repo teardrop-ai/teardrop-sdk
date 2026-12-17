@@ -16,7 +16,6 @@ from teardrop.models import (
     AdminTopupRequest,
     AdminTopupResponse,
     ChargeReconciliationResponse,
-    CompleteWithdrawalRequest,
     CreateClientCredentialsResponse,
     CreateOrgResponse,
     CreateUserResponse,
@@ -34,15 +33,6 @@ from teardrop.models import (
     ToolPricingOverrideRequest,
     ToolPricingOverrideResponse,
     UsageSummary,
-)
-from teardrop.models.billing import SettlementBalanceResponse
-from teardrop.models.marketplace import (
-    AdminWithdrawalActionResponse,
-    AdminWithdrawalListResponse,
-    CompleteWithdrawalResponse,
-    MarketplaceSweepResponse,
-    SweepStatusResponse,
-    WithdrawalResetResponse,
 )
 from teardrop.models.mcp import McpServerResponse
 from teardrop.models.memory import (
@@ -227,89 +217,6 @@ class _AdminMixin:
         )
         self._raise_for_status(resp)
         return CreateUserResponse.model_validate(resp.json())
-
-    # ── Admin Marketplace ─────────────────────────────────────────────────────
-
-    async def admin_complete_withdrawal(
-        self, withdrawal_id: str, request: CompleteWithdrawalRequest
-    ) -> CompleteWithdrawalResponse:
-        http = await self._get_http()
-        resp = await http.post(
-            f"{self._base_url}/admin/marketplace/complete-withdrawal/{_quote_path_segment(withdrawal_id)}",
-            json=request.model_dump(),
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return CompleteWithdrawalResponse.model_validate(resp.json())
-
-    async def admin_process_withdrawal(self, withdrawal_id: str) -> AdminWithdrawalActionResponse:
-        http = await self._get_http()
-        resp = await http.post(
-            f"{self._base_url}/admin/marketplace/process-withdrawal/{_quote_path_segment(withdrawal_id)}",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return AdminWithdrawalActionResponse.model_validate(resp.json())
-
-    async def admin_reset_withdrawal(self, withdrawal_id: str) -> WithdrawalResetResponse:
-        http = await self._get_http()
-        resp = await http.post(
-            f"{self._base_url}/admin/marketplace/reset-withdrawal/{_quote_path_segment(withdrawal_id)}",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return WithdrawalResetResponse.model_validate(resp.json())
-
-    async def admin_get_settlement_balance(self) -> SettlementBalanceResponse:
-        http = await self._get_http()
-        resp = await http.get(
-            f"{self._base_url}/admin/marketplace/settlement-balance",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return SettlementBalanceResponse.model_validate(resp.json())
-
-    async def admin_sweep_marketplace(self) -> MarketplaceSweepResponse:
-        http = await self._get_http()
-        resp = await http.post(
-            f"{self._base_url}/admin/marketplace/sweep",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return MarketplaceSweepResponse.model_validate(resp.json())
-
-    async def admin_sweep_retry_withdrawal(self, withdrawal_id: str) -> WithdrawalResetResponse:
-        http = await self._get_http()
-        resp = await http.post(
-            f"{self._base_url}/admin/marketplace/sweep-retry/{_quote_path_segment(withdrawal_id)}",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return WithdrawalResetResponse.model_validate(resp.json())
-
-    async def admin_get_sweep_status(self) -> SweepStatusResponse:
-        http = await self._get_http()
-        resp = await http.get(
-            f"{self._base_url}/admin/marketplace/sweep-status",
-            headers=await self._headers(),
-        )
-        self._raise_for_status(resp)
-        return SweepStatusResponse.model_validate(resp.json())
-
-    async def admin_list_withdrawals(
-        self, *, org_id: str | None = None
-    ) -> AdminWithdrawalListResponse:
-        http = await self._get_http()
-        params: dict[str, Any] = {}
-        if org_id is not None:
-            params["org_id"] = org_id
-        resp = await http.get(
-            f"{self._base_url}/admin/marketplace/withdrawals",
-            headers=await self._headers(),
-            params=params or None,
-        )
-        self._raise_for_status(resp)
-        return AdminWithdrawalListResponse.model_validate(resp.json())
 
     # ── Admin MCP ─────────────────────────────────────────────────────────────
 

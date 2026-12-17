@@ -17,32 +17,24 @@ from teardrop.models import (
     AdminMemoryPurgeResponse,
     AdminTopupRequest,
     AdminTopupResponse,
-    AdminWithdrawalActionResponse,
-    AdminWithdrawalListResponse,
     ChargeReconciliationResponse,
-    CompleteWithdrawalRequest,
     CreateClientCredentialsResponse,
     CreateOrgResponse,
     CreateUserResponse,
     DiscoveryFunnelResponse,
     MachineFunnelResponse,
-    MarketplaceCompleteWithdrawalResponse,
-    MarketplaceSweepResponse,
     McpServerResponse,
     OrgSpendingConfigResponse,
     OrgTool,
     PendingSettlementsResponse,
     RevenueSummaryResponse,
-    SettlementBalanceResponse,
     SettlementRetryResponse,
     SpendingConfigUpdate,
-    SweepStatusResponse,
     TelemetryCompletenessResponse,
     ToolPricingDeleteResponse,
     ToolPricingOverrideRequest,
     ToolPricingOverrideResponse,
     UsageSummary,
-    WithdrawalResetResponse,
 )
 
 
@@ -211,91 +203,6 @@ class TestAdminSyncDelegation:
                 assert admin.admin_create_user(req) == result
                 mock.assert_awaited_once_with(req)
 
-    # ── Marketplace ───────────────────────────────────────────────────────────
-
-    def test_admin_complete_withdrawal(self):
-        result = MarketplaceCompleteWithdrawalResponse(
-            status="completed", tx_hash="0xabc", completed_at="2026-07-17T00:00:00Z"
-        )
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_complete_withdrawal", new=AsyncMock(return_value=result)
-            ) as mock:
-                req = CompleteWithdrawalRequest(tx_hash="0xabc123def456")
-                assert admin.admin_complete_withdrawal("wd-1", req) == result
-                mock.assert_awaited_once_with("wd-1", req)
-
-    def test_admin_process_withdrawal(self):
-        result = AdminWithdrawalActionResponse(
-            id="wd-1", org_id="org-1", amount_usdc=10000, status="settled"
-        )
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_process_withdrawal", new=AsyncMock(return_value=result)
-            ) as mock:
-                assert admin.admin_process_withdrawal("wd-1") == result
-                mock.assert_awaited_once_with("wd-1")
-
-    def test_admin_reset_withdrawal(self):
-        result = WithdrawalResetResponse(id="wd-1", status="pending")
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_reset_withdrawal", new=AsyncMock(return_value=result)
-            ) as mock:
-                assert admin.admin_reset_withdrawal("wd-1") == result
-                mock.assert_awaited_once_with("wd-1")
-
-    def test_admin_get_settlement_balance(self):
-        result = SettlementBalanceResponse(
-            account="settlement", address="0xSETTLEMENT", chain_id=8453, balance_usdc=100000
-        )
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async,
-                "admin_get_settlement_balance",
-                new=AsyncMock(return_value=result),
-            ) as mock:
-                assert admin.admin_get_settlement_balance() == result
-                mock.assert_awaited_once_with()
-
-    def test_admin_sweep_marketplace(self):
-        result = MarketplaceSweepResponse(processed=3)
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_sweep_marketplace", new=AsyncMock(return_value=result)
-            ) as mock:
-                assert admin.admin_sweep_marketplace() == result
-                mock.assert_awaited_once_with()
-
-    def test_admin_sweep_retry_withdrawal(self):
-        result = WithdrawalResetResponse(id="wd-1", status="pending")
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async,
-                "admin_sweep_retry_withdrawal",
-                new=AsyncMock(return_value=result),
-            ) as mock:
-                assert admin.admin_sweep_retry_withdrawal("wd-1") == result
-                mock.assert_awaited_once_with("wd-1")
-
-    def test_admin_get_sweep_status(self):
-        result = SweepStatusResponse(pending=[], in_flight=[], exhausted=[])
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_get_sweep_status", new=AsyncMock(return_value=result)
-            ) as mock:
-                assert admin.admin_get_sweep_status() == result
-                mock.assert_awaited_once_with()
-
-    def test_admin_list_withdrawals(self):
-        result = AdminWithdrawalListResponse(withdrawals=[])
-        with AdminTeardropClient("http://test", token="tok.en.sig") as admin:
-            with patch.object(
-                admin._async, "admin_list_withdrawals", new=AsyncMock(return_value=result)
-            ) as mock:
-                assert admin.admin_list_withdrawals(org_id="org-1") == result
-                mock.assert_awaited_once_with(org_id="org-1")
-
     # ── MCP ───────────────────────────────────────────────────────────────────
 
     def test_admin_list_mcp_servers(self):
@@ -417,8 +324,6 @@ class TestAdminSyncDelegation:
                 has_auth=False,
                 timeout_seconds=15,
                 is_active=True,
-                publish_as_mcp=False,
-                marketplace_description="",
                 base_price_usdc=0,
                 category="",
                 tags=[],

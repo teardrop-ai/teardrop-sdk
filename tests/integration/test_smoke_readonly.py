@@ -18,10 +18,6 @@ from teardrop.models import (
     BillingBalance,
     BillingPricingResponse,
     CreditHistoryResponse,
-    MarketplaceCatalogResponse,
-    MarketplaceDelegationQuoteResponse,
-    MarketplaceEarningsResponse,
-    MarketplaceSubscriptionListResponse,
     MemoryListResponse,
     MeResponse,
     ModelBenchmarksResponse,
@@ -42,21 +38,6 @@ class TestPublicEndpoints:
         result = await async_client.get_model_benchmarks()
         assert isinstance(result, ModelBenchmarksResponse)
         assert isinstance(result.models, list)
-
-    async def test_get_marketplace_catalog(self, async_client: AsyncTeardropClient) -> None:
-        result = await async_client.get_marketplace_catalog()
-        assert isinstance(result, MarketplaceCatalogResponse)
-        assert isinstance(result.tools, list)
-
-    async def test_get_marketplace_delegation_quote(
-        self, async_client: AsyncTeardropClient
-    ) -> None:
-        result = await async_client.get_marketplace_delegation_quote()
-        assert isinstance(result, MarketplaceDelegationQuoteResponse)
-        assert result.max_cost_usdc >= 0
-        assert result.platform_fee_bps >= 0
-        assert result.effective_max_charge_usdc >= result.max_cost_usdc
-        assert result.currency == "USDC"
 
 
 # ─── Tier 2: authenticated read-only endpoints ────────────────────────────────
@@ -123,16 +104,6 @@ class TestAuthenticatedReadOnly:
         result = await async_client.list_memories(limit=1)
         assert isinstance(result, MemoryListResponse)
         assert isinstance(result.items, list)
-
-    async def test_get_subscriptions(self, async_client: AsyncTeardropClient) -> None:
-        result = await async_client.get_subscriptions()
-        assert isinstance(result, MarketplaceSubscriptionListResponse)
-        assert isinstance(result.subscriptions, list)
-
-    async def test_get_earnings(self, async_client: AsyncTeardropClient) -> None:
-        result = await async_client.get_earnings(limit=1)
-        assert isinstance(result, MarketplaceEarningsResponse)
-        assert isinstance(result.earnings, list)
 
     async def test_list_trusted_agents(self, async_client: AsyncTeardropClient) -> None:
         result = await async_client.list_trusted_agents()

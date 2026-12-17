@@ -9,8 +9,8 @@ async with AsyncAdminTeardropClient(
     "https://api.teardrop.dev",
     token="admin-token-here",
 ) as admin:
-    balance = await admin.admin_get_settlement_balance()
-    print(balance.balance_usdc)
+    revenue = await admin.admin_get_revenue()
+    print(revenue.total_revenue_usdc)
 ```
 
 ## Sync Usage
@@ -22,8 +22,8 @@ with AdminTeardropClient(
     "https://api.teardrop.dev",
     token="admin-token-here",
 ) as admin:
-    balance = admin.admin_get_settlement_balance()
-    print(balance.balance_usdc)
+    revenue = admin.admin_get_revenue()
+    print(revenue.total_revenue_usdc)
 ```
 
 ## Available Operations
@@ -41,14 +41,6 @@ with AdminTeardropClient(
 | Identity | `admin_create_client_credentials(req)` | `POST /admin/client-credentials` |
 | Identity | `admin_create_org(req)` | `POST /admin/orgs` |
 | Identity | `admin_create_user(req)` | `POST /admin/users` |
-| Marketplace | `admin_complete_withdrawal(id, req)` | `POST /admin/marketplace/complete-withdrawal/{id}` |
-| Marketplace | `admin_process_withdrawal(id)` | `POST /admin/marketplace/process-withdrawal/{id}` |
-| Marketplace | `admin_reset_withdrawal(id)` | `POST /admin/marketplace/reset-withdrawal/{id}` |
-| Marketplace | `admin_get_settlement_balance()` | `GET /admin/marketplace/settlement-balance` |
-| Marketplace | `admin_sweep_marketplace()` | `POST /admin/marketplace/sweep` |
-| Marketplace | `admin_sweep_retry_withdrawal(id)` | `POST /admin/marketplace/sweep-retry/{id}` |
-| Marketplace | `admin_get_sweep_status()` | `GET /admin/marketplace/sweep-status` |
-| Marketplace | `admin_list_withdrawals(org_id)` | `GET /admin/marketplace/withdrawals` |
 | MCP | `admin_list_mcp_servers(org_id)` | `GET /admin/mcp/servers/{org_id}` |
 | Memory | `admin_list_org_memories(org_id, limit)` | `GET /admin/memories/org/{org_id}` |
 | Memory | `admin_purge_org_memories(org_id)` | `DELETE /admin/memories/org/{org_id}` |
@@ -85,11 +77,10 @@ All admin request models are in `teardrop.models.admin`:
 - `AdminCreateOrgRequest`
 - `AdminCreateUserRequest`
 - `AdminTopupRequest`
-- `CompleteWithdrawalRequest`
 - `SpendingConfigUpdate`
 - `ToolPricingOverrideRequest`
 
-Response models are exported from their domain modules (`teardrop.models.billing`, `teardrop.models.marketplace`, etc.) and re-exported from `teardrop.models`.
+Response models are exported from their domain modules (`teardrop.models.billing`, etc.) and re-exported from `teardrop.models`.
 
 Charge reconciliation is admin-only. `start` and `end` are optional ISO 8601
 timestamps; when omitted, the API uses an end five minutes before now and a

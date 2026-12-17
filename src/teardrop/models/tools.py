@@ -16,8 +16,6 @@ class CreateOrgToolRequest(BaseModel):
     auth_header_name: str | None = None
     auth_header_value: str | None = None
     timeout_seconds: int | None = None
-    publish_as_mcp: bool | None = None
-    marketplace_description: str | None = None
     base_price_usdc: int | None = None
     tags: list[str] | None = None
 
@@ -34,8 +32,6 @@ class UpdateOrgToolRequest(BaseModel):
     auth_header_value: str | None = None
     timeout_seconds: int | None = None
     is_active: bool | None = None
-    publish_as_mcp: bool | None = None
-    marketplace_description: str | None = None
     base_price_usdc: int | None = None
     tags: list[str] | None = None
 
@@ -54,9 +50,7 @@ class OrgTool(BaseModel):
     has_auth: bool
     timeout_seconds: int
     is_active: bool
-    publish_as_mcp: bool
-    marketplace_description: str
-    base_price_usdc: int
+    base_price_usdc: int | None
     category: str
     tags: list[str]
     created_at: str

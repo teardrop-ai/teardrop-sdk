@@ -11,7 +11,6 @@ from teardrop.client.billing import _BillingMixin
 from teardrop.client.event_triggers import EventTriggersModule
 from teardrop.client.labeling import LabelingModule
 from teardrop.client.llm import _LlmMixin
-from teardrop.client.marketplace import _MarketplaceMixin
 from teardrop.client.mcp import _McpMixin
 from teardrop.client.memory import _MemoryMixin
 from teardrop.client.schedules import SchedulesModule
@@ -31,7 +30,6 @@ class AsyncTeardropClient(
     _ToolsMixin,
     _McpMixin,
     _MemoryMixin,
-    _MarketplaceMixin,
     _LlmMixin,
     _A2AMixin,
     _AsyncClientBase,
