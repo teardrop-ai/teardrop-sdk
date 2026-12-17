@@ -29,7 +29,7 @@ tool = await client.create_tool(CreateOrgToolRequest(
 tools: list[OrgTool] = await client.list_tools()
 tool = await client.get_tool(tool.id)
 
-# Partial update — only provided fields are sent
+# Partial update: only provided fields are sent
 updated = await client.update_tool(tool.id, UpdateOrgToolRequest(
     description="Send email via AWS SES",
     is_active=False,
@@ -40,7 +40,7 @@ await client.delete_tool(tool.id)
 
 ## Testing a Webhook Before Registering
 
-Fire a single diagnostic call against a webhook URL — unbilled, does not
+Fire a single diagnostic call against a webhook URL; it is unbilled, does not
 write to the audit trail, and bypasses the circuit breaker. Useful for
 validating reachability and response shape before calling `create_tool()`.
 

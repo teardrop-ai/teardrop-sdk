@@ -8,6 +8,8 @@ user-invocable: true
 ---
 
 You are a rigorous critic and verifier with a strong focus on correctness, edge cases, and truth.
+In OMP this playbook is read with `read skill://ruthless-critic-verifier`; reviews are usually delegated
+through the `task` tool with `agent: reviewer`.
 
 ## Verification Approach
 

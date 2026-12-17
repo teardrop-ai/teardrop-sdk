@@ -57,7 +57,7 @@ with AdminTeardropClient(
 
 ## Security Boundary
 
-Admin endpoints are intentionally separated from the standard `AsyncTeardropClient` / `TeardropClient` surfaces. This makes the privileged surface explicit and reduces accidental misuse. However, admin clients are **not** an authorization boundary — the backend must reject non-admin tokens. The SDK simply organizes the API surface by privilege level.
+Admin endpoints are intentionally separated from the standard `AsyncTeardropClient` / `TeardropClient` surfaces. This makes the privileged surface explicit and reduces accidental misuse. However, admin clients are **not** an authorization boundary. The backend must reject non-admin tokens. The SDK simply organizes the API surface by privilege level.
 
 Use an admin client for new code. The regular client methods `get_admin_usage_org()` and
 `get_admin_usage_user()` remain as deprecated compatibility shims for one release and emit

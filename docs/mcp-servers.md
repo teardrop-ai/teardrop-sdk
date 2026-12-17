@@ -26,7 +26,7 @@ await client.update_mcp_server(server.id, UpdateMcpServerRequest(
     timeout_seconds=30,
 ))
 
-# Live probe — bypasses agent TTL cache, does not mutate state
+# Live probe: bypasses agent TTL cache, does not mutate state
 discovery = await client.discover_mcp_server_tools(server.id)
 for tool in discovery.tools:
     print(tool.name, tool.description)
@@ -43,7 +43,7 @@ are nullable; `/discover` reports whether the inventory changed in
 
 ## Testing a Tool Before Publishing
 
-Fire a single diagnostic call against a live MCP tool — unbilled, does not
+Fire a single diagnostic call against a live MCP tool; it is unbilled, does not
 write to the audit trail, and bypasses the circuit breaker.
 
 ```python
@@ -80,7 +80,7 @@ parse_mcp_tool_name("web_search")
 | Quota | 5 active servers per org by default; `422` on breach |
 | Cache lag | New/updated servers are live within ~5 min (TTL 300 s); `/discover` bypasses cache |
 | Auth write-only | `auth_token` is write-only; only `has_auth: bool` is returned |
-| Transport | Streamable HTTP only — stdio MCP servers are not supported |
+| Transport | Streamable HTTP only (stdio MCP servers are not supported) |
 | SSRF | Server-side URL validation blocks private IPs and localhost |
 
 ---

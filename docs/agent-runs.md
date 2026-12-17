@@ -145,12 +145,12 @@ All exceptions inherit from `TeardropError`.
 from teardrop.exceptions import (
     TeardropError,
     AuthenticationError,    # 401
-    PaymentRequiredError,   # 402  — .requirements dict attached
+    PaymentRequiredError,   # 402 (.requirements dict attached)
     ForbiddenError,         # 403
     NotFoundError,          # 404
     ConflictError,          # 409
     ValidationError,        # 422
-    RateLimitError,         # 429  — .retry_after (seconds)
+    RateLimitError,         # 429 (.retry_after in seconds)
     GatewayError,           # 502 / 504
     APIError,               # all other non-2xx
 )

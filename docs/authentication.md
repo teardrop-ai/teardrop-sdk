@@ -31,7 +31,7 @@ async with AsyncTeardropClient("https://api.teardrop.dev") as client:
     message = build_siwe_message(nonce=nonce, ...)
     signature = wallet.sign_message(message)
 
-    # 3. Exchange for a JWT — stored automatically for subsequent calls
+    # 3. Exchange for a JWT, stored automatically for subsequent calls
     token = await client.authenticate_siwe(message, signature)
 ```
 
@@ -78,7 +78,7 @@ for c in creds:
     print(c.client_id, c.scope, c.disabled_at)  # secrets are never returned
 
 # Admin-only: deletes every existing credential for the org and issues a new
-# pair. The new client_secret is returned exactly once — store it immediately.
+# pair. The new client_secret is returned exactly once, so store it immediately.
 rotated = await client.regenerate_org_credentials()
 print(rotated.client_id, rotated.client_secret)
 
@@ -113,11 +113,11 @@ payment header for a token plus a one-time client credential:
 bootstrap = await client.bootstrap_x402(payment_header)
 # bootstrap.access_token: signed JWT for the new org
 # bootstrap.client_id:    machine credential id
-# bootstrap.client_secret: one-time secret — only returned on FIRST bootstrap;
+# bootstrap.client_secret: one-time secret, only returned on FIRST bootstrap;
 #                         omitted when the existing credential is reused
 ```
 
-Store `client_secret` immediately — it cannot be retrieved again. Subsequent
+Store `client_secret` immediately. It cannot be retrieved again. Subsequent
 authentications use the standard client-credentials flow.
 ---
 

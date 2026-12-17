@@ -1,6 +1,6 @@
 # teardrop-sdk
 
-Python SDK for the [Teardrop](https://github.com/teardrop-ai/teardrop) AI agent API — async-first HTTP/SSE client for running agents, managing billing/wallets, and extending agent tools (custom webhooks, MCP servers).
+Python SDK for the [Teardrop](https://github.com/teardrop-ai/teardrop) AI agent API, with an async-first HTTP/SSE client for running agents, managing billing and wallets, and extending agent tools (custom webhooks, MCP servers).
 
 ## Requirements
 
@@ -77,7 +77,7 @@ Full usage guides live under [docs/](docs/), one file per feature domain. Each i
 | Models Reference | [docs/models-reference.md](docs/models-reference.md) | Pydantic model → method map |
 | Development | [docs/development.md](docs/development.md) | Dev setup, tests, integration tests |
 
-The canonical, machine-readable API contracts are [spec/openapi.json](spec/openapi.json) (REST schema) and [spec/events.schema.json](spec/events.schema.json) (SSE event payloads) — treat them as the source of truth if a doc and the spec ever disagree.
+The canonical, machine-readable API contracts are [spec/openapi.json](spec/openapi.json) (REST schema) and [spec/events.schema.json](spec/events.schema.json) (SSE event payloads). Treat them as the source of truth if a doc and the spec ever disagree.
 
 ---
 

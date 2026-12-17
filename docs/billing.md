@@ -68,8 +68,8 @@ resp = await client.topup_stripe(StripeTopupRequest(
     amount_cents=1000,                             # $10.00 in cents
     return_url="https://app.example.com/billing",
 ))
-# resp.client_secret — pass to Stripe.js to confirm payment
-# resp.session_id   — use to poll status
+# resp.client_secret: pass to Stripe.js to confirm payment
+# resp.session_id:   use to poll status
 
 # Poll for completion
 status = await client.get_stripe_topup_status(resp.session_id)

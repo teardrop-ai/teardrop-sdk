@@ -49,7 +49,7 @@ benchmarks = await client.get_model_benchmarks()  # no auth required
 org_benchmarks = await client.get_org_model_benchmarks()  # auth required
 ```
 
-Same response structure as public benchmarks, but filtered to your org's usage only. **Not cached** — always fresh query. Returns empty model list if org has no usage data.
+Same response structure as public benchmarks, but filtered to your org's usage only. **Not cached**: always a fresh query. Returns empty model list if org has no usage data.
 
 ## Use Case: Choosing Models
 
